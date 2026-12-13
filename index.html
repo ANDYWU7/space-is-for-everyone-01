@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <meta name="description" content="Classroom lessons and interactive activities about how math, science, writing, art, engineering, and history connect to space exploration.">
+  <title>Space is for everyone</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#missions">Skip to missions</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="Space is for everyone home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 24 15 36 20 24 24 20 36 16 24 4 20 16 15Z" fill="currentColor"/><path d="m30 3 1.5 4.5L36 9l-4.5 1.5L30 15l-1.5-4.5L24 9l4.5-1.5Z" fill="#fff"/></svg></span>
+      <span>space is for<br><strong>everyone<span class="mint">.</span></strong></span>
+    </a>
+    <div class="header-tools" role="group" aria-label="Mission tools">
+      <button class="tool-button" type="button" id="badges-button" aria-label="Your badges">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8 13-2 7 6-3 6 3-2-7m-4-6v4m-2-2h4"/></svg>
+        <span class="badge-count" aria-hidden="true">0</span><span class="tool-hint" aria-hidden="true">View your badges</span>
+      </button>
+      <button class="tool-button" type="button" id="teacher-button" aria-label="Teacher’s guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13M6 9l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></svg>
+        <span class="tool-hint" aria-hidden="true">Classroom teaching guide</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">How school subjects connect to space</h1>
+        <p>Choose a subject to see how it’s used in space exploration.</p>
+      </div>
+    </section>
+
+    <section class="journey-panel" aria-label="Your mission progress">
+      <div class="journey-copy"><h2>Your mission progress</h2></div>
+      <div class="journey-progress"><div><strong id="progress-label">0 / 6 missions</strong></div><div class="progress-track" role="progressbar" aria-label="Missions completed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="progress-fill"></span></div></div>
+      <button class="primary-button" id="reward-button" type="button" aria-haspopup="dialog" hidden>View your certificate</button>
+    </section>
+
+    <section id="missions" class="missions-section" aria-labelledby="missions-title">
+      <div class="section-heading"><h2 id="missions-title" tabindex="-1">Subject activities</h2></div>
+      <div class="mission-toolbar"><div class="filters" role="group" aria-label="Filter missions"><button class="filter active" data-filter="all" aria-pressed="true">All missions</button><button class="filter" data-filter="ready" aria-pressed="false">Not completed</button><button class="filter" data-filter="completed" aria-pressed="false">Completed</button></div><span class="save-note" id="save-note-text">Work saved in this browser</span></div>
+      <div id="mission-grid" class="mission-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>Completed missions will appear here after you finish their final challenges.</p>
+    </section>
+
+  </main>
+
+  <dialog id="mission-dialog" class="mission-dialog" aria-labelledby="dialog-title"><div id="mission-content"></div></dialog>
+  <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title"><div id="info-content"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
